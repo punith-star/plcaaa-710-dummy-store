@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Account | Demo Leather Store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- PLCAAA-710 repro. Same state as the failing run:
+     - long My Account page, so the AI checker's full-page capture scrolls many times (Firefox/Safari)
+     - header is NOT sticky: when the page is scrolled, "Bags & Wallets" is off-screen
+     - promo popup shows only sometimes (?popup=1 forces it, ?popup=0 hides it)
+     - thin "Enjoy 15% Off" banner far down the page, which the checker wants to close -->
+<div class="topstrip">Free shipping on orders over $75</div>
+<header>
+  <a class="logo" href="index.html">DEMO LEATHER</a>
+  <nav>
+    <div class="menu">
+      <button id="menu-bags" class="menu-btn" aria-expanded="false">Bags &amp; Wallets</button>
+      <div id="mega-bags" class="mega" hidden>
+        <a href="bags-wallets.html">Shop all Bags &amp; Wallets</a>
+        <a href="bags-wallets.html#wallets">Wallets</a>
+        <a href="bags-wallets.html#bags">Bags</a>
+      </div>
+    </div>
+    <a class="menu-btn" href="#">Watches</a>
+    <a class="menu-btn" href="#">Jewelry</a>
+    <a class="menu-btn" href="#">Sale</a>
+  </nav>
+  <span class="acct">Hi, Test User</span>
+</header>
+
+<main>
+  <h1>My Account</h1>
+  <section class="card"><h2>Profile</h2><p>Test User · test.user@example.com</p></section>
+  <section class="card"><h2>Recent orders</h2><p>You have no orders yet.</p></section>
+  <section class="card"><h2>Saved addresses</h2><p>No saved addresses.</p></section>
+  <section class="card"><h2>Payment methods</h2><p>No saved payment methods.</p></section>
+  <section class="filler"><h2>Recommended for you</h2><div class="grid" id="rec"></div></section>
+  <section class="filler"><h2>New arrivals</h2><div class="grid" id="new"></div></section>
+  <section class="filler"><h2>Best sellers</h2><div class="grid" id="best"></div></section>
+  <div id="promo-strip" class="promo-strip">
+    Enjoy 15% Off your first order. Sign up for emails.
+    <button id="promo-strip-close" aria-label="Close banner">×</button>
+  </div>
+  <section class="filler"><h2>You may also like</h2><div class="grid" id="like"></div></section>
+</main>
+<footer>Demo Leather Store · test page for PLCAAA-710 · not a real shop</footer>
+
+<div id="promo-popup" class="overlay" hidden>
+  <div class="modal" role="dialog" aria-label="Sign Up and Save">
+    <button id="popup-close" class="x" aria-label="Close">×</button>
+    <h2>Sign Up &amp; Save</h2>
+    <p>Enjoy 15% Off* your first order.</p>
+    <input type="email" placeholder="Email address">
+    <button class="primary">Get my code</button>
+    <button id="decline" class="link">Decline offer</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
